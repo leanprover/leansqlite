@@ -1699,6 +1699,6 @@ def testNestedOptionError (db : SQLite) : IO Unit := do
 #guard_msgs in
 #eval Blob.toBinary #[(), (), (), ()] |> Blob.fromBinaryOf Nat -- just the length of the array
 
-/-- info: [1] -/
+/-- info: b"\x01" -/
 #guard_msgs in
 #eval Blob.toBinary (some ()) -- should just be the constructor tag `1`
