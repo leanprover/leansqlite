@@ -280,13 +280,15 @@ instance : BEq BinderInfo where
 instance : Arbitrary Literal where
   arbitrary := oneOf #[
     .natVal <$> arbitrary,
-    .strVal <$> arbitrary
+    .strVal <$> arbitrary,
+    .byteArrayVal <$> arbitrary
   ]
 
 instance : Shrinkable Literal where
   shrink
     | .natVal n => (Shrinkable.shrink n).map .natVal
     | .strVal s => (Shrinkable.shrink s).map .strVal
+    | .byteArrayVal b => (Shrinkable.shrink b).map .byteArrayVal
 
 instance : BEq Empty where
   beq a _ := nomatch a

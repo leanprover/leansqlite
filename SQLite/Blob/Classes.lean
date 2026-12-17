@@ -265,7 +265,7 @@ public instance : FromBinary Int where
 public instance : ToBinary Char := .via Char.val
 
 public instance : FromBinary Char := .viaExcept fun (i : UInt32) =>
-  if h : i.isValidChar then
+  if h : i.IsValidChar then
     return .mk i h
   else throw s!"Invalid char: {i}"
 
